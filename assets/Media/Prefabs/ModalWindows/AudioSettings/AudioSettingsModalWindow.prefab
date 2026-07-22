@@ -553,7 +553,7 @@
       "b": 253,
       "a": 255
     },
-    "_string": "AUDIO SETTINGS",
+    "_string": "音律设置",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 58,
@@ -685,7 +685,7 @@
       "b": 84,
       "a": 255
     },
-    "_string": "AUDIO SETTINGS",
+    "_string": "音律设置",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 58,
@@ -1828,7 +1828,7 @@
       "b": 231,
       "a": 255
     },
-    "_string": "Sound voume",
+    "_string": "音效音量",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 58,
@@ -2501,7 +2501,7 @@
       "b": 231,
       "a": 255
     },
-    "_string": "Music voume",
+    "_string": "仙乐音量",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 58,
@@ -3187,7 +3187,7 @@
       "b": 255,
       "a": 255
     },
-    "_string": "OK",
+    "_string": "确定",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 58,

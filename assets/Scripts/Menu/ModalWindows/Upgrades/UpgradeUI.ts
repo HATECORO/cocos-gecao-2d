@@ -6,6 +6,7 @@ import { MetaUpgradeType } from "../../../Game/Upgrades/UpgradeType";
 import { ISignal } from "../../../Services/EventSystem/ISignal";
 import { Signal } from "../../../Services/EventSystem/Signal";
 import { UIButton } from "../../../Services/UI/Button/UIButton";
+import { SystemFontAdapter } from "../../../Services/UI/SystemFontAdapter";
 import { formatString } from "../../../Services/Utils/StringUtils";
 import { UpgradeLevelPointUI } from "./UpgradeLevelPointUI";
 const { ccclass, property } = _decorator;
@@ -37,6 +38,7 @@ export class UpgradeUI extends Component {
 
         this.icon.spriteFrame = AppRoot.Instance.GameAssets.MetaUpgradeIcons.getIcon(upgradeType);
         this.title.string = `${translationData[`${upgradeType}_TITLE`]}`;
+        SystemFontAdapter.applyToTree(this.node);
         this.uiButton.InteractedEvent.on(() => this.interactedEvent.trigger(upgradeType), this);
 
         for (let i = 0; i < this.upgradeSettings.bonuses.length; i++) {

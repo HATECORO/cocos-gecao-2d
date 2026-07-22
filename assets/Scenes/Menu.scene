@@ -1590,7 +1590,7 @@
       "b": 255,
       "a": 255
     },
-    "_string": "Highscore: 0",
+    "_string": "最高境界：0",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 38,
@@ -1757,7 +1757,7 @@
       "b": 255,
       "a": 255
     },
-    "_string": "Play",
+    "_string": "踏上仙途",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 56,
@@ -2074,7 +2074,7 @@
       "b": 255,
       "a": 255
     },
-    "_string": "Upgrade",
+    "_string": "功法参悟",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 56,
@@ -2808,7 +2808,7 @@
       "b": 255,
       "a": 255
     },
-    "_string": "Audio Settings",
+    "_string": "音律设置",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 38,

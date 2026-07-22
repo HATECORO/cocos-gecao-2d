@@ -9,6 +9,7 @@ import { ModalWindowManager } from "../Services/ModalWindowSystem/ModalWindowMan
 import { OpenCloseAnimator } from "../Utils/OpenCloseAnimator";
 import { Y8 } from "../../Plugins/Y8/Scripts/Y8";
 import { Analytics } from "./Analytics";
+import { SystemFontAdapter } from "../Services/UI/SystemFontAdapter";
 const { ccclass, property } = _decorator;
 
 @ccclass("AppRoot")
@@ -80,6 +81,7 @@ export class AppRoot extends Component {
     public start(): void {
         if (AppRoot.Instance == null) {
             AppRoot.instance = this;
+            SystemFontAdapter.init();
             director.addPersistRootNode(this.node);
             this.init();
         } else {
@@ -94,6 +96,7 @@ export class AppRoot extends Component {
     private async init(): Promise<void> {
         this.saveSystem = new SaveSystem();
         this.liveUserData = this.saveSystem.load();
+        this.analytics = new Analytics(this.y8);
 
         const gameAssetsNode = instantiate(this.gameAssetsPrefab);
         gameAssetsNode.setParent(this.node);
@@ -106,7 +109,5 @@ export class AppRoot extends Component {
         this.screenFader.node.active = false;
 
         await this.y8.init();
-
-        this.analytics = new Analytics(this.y8);
     }
 }

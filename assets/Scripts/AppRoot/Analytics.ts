@@ -5,7 +5,7 @@ export class Analytics {
     private minutesInGame = -1; // Track the 0 minute as well
     private gamesPerSession = 0;
 
-    public constructor(private y8: Y8) {}
+    public constructor(private y8: Y8 | null) {}
 
     public update(deltaTime: number): void {
         this.totalTime += deltaTime;
@@ -13,25 +13,29 @@ export class Analytics {
     }
 
     public gameStart(): void {
-        this.y8.sendCustomEvent(EventName.GAMES_PER_SESSION, ++this.gamesPerSession);
+        this.sendCustomEvent(EventName.GAMES_PER_SESSION, ++this.gamesPerSession);
     }
 
     public gameEnd(time: number): void {
-        this.y8.sendCustomEvent(EventName.GAME_TIME, Math.floor(time));
+        this.sendCustomEvent(EventName.GAME_TIME, Math.floor(time));
     }
 
     public gameExit(time: number): void {
-        this.y8.sendCustomEvent(EventName.GAME_EXIT, Math.floor(time));
+        this.sendCustomEvent(EventName.GAME_EXIT, Math.floor(time));
     }
 
     public goldPerRun(goldEarned: number): void {
-        this.y8.sendCustomEvent(EventName.GOLD_PER_RUN, Math.floor(goldEarned));
+        this.sendCustomEvent(EventName.GOLD_PER_RUN, Math.floor(goldEarned));
     }
 
     private trySendTotalTime(): void {
         if (this.minutesInGame < Math.floor(this.totalTime / 60)) {
-            this.y8.sendCustomEvent(EventName.TOTAL_TIME, ++this.minutesInGame);
+            this.sendCustomEvent(EventName.TOTAL_TIME, ++this.minutesInGame);
         }
+    }
+
+    private sendCustomEvent(name: EventName, data: number): void {
+        this.y8?.sendCustomEvent(name, data);
     }
 }
 

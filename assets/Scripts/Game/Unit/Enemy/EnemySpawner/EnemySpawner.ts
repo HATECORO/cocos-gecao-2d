@@ -2,6 +2,7 @@ import { _decorator, Component, Prefab, Vec3, Node } from "cc";
 import { ISignal } from "../../../../Services/EventSystem/ISignal";
 import { Signal } from "../../../../Services/EventSystem/Signal";
 import { ObjectPool } from "../../../../Services/ObjectPool";
+import { ResourceMappingAdapter } from "../../../../Services/Resources/ResourceMappingAdapter";
 import { EnemySettings } from "../../../Data/GameSettings";
 import { Enemy } from "../Enemy";
 import { EnemyGraphicsType } from "../EnemyGraphicsType";
@@ -42,13 +43,21 @@ export class EnemySpawner extends Component {
     }
 
     public spawnNewEnemy(positionX: number, positionY: number, id: string): Enemy {
-        if (!this.idToSettings.has(id)) {
+        const resolvedId = ResourceMappingAdapter.resolveAvailableName(id, this.idToSettings.keys());
+        if (resolvedId == null) {
             throw new Error("Does not have setting for enemy " + id);
         }
 
-        const enemySettings = this.idToSettings.get(id);
+        const enemySettings = this.idToSettings.get(resolvedId);
+        const resolvedGraphicsType = ResourceMappingAdapter.resolveAvailableName(
+            enemySettings.graphicsType,
+            this.enemyGraphicsTypeToPool.keys()
+        );
+        if (resolvedGraphicsType == null) {
+            throw new Error("Does not have prefab for enemy graphics " + enemySettings.graphicsType);
+        }
 
-        const enemy = this.enemyGraphicsTypeToPool.get(<EnemyGraphicsType>enemySettings.graphicsType).borrow();
+        const enemy = this.enemyGraphicsTypeToPool.get(<EnemyGraphicsType>resolvedGraphicsType).borrow();
         const spawnPosition = new Vec3();
         spawnPosition.x = this.targetNode.worldPosition.x + positionX;
         spawnPosition.y = this.targetNode.worldPosition.y + positionY;
@@ -67,7 +76,13 @@ export class EnemySpawner extends Component {
         enemy.LifetimeEndedEvent.off(this.returnEnemy);
 
         console.log(enemy.name);
-        this.enemyGraphicsTypeToPool.get(<EnemyGraphicsType>enemy.node.name).return(enemy);
+        const resolvedGraphicsType = ResourceMappingAdapter.resolveAvailableName(enemy.node.name, this.enemyGraphicsTypeToPool.keys());
+        if (resolvedGraphicsType == null) {
+            console.error("Does not have prefab pool for returning enemy " + enemy.node.name);
+            enemy.node.destroy();
+        } else {
+            this.enemyGraphicsTypeToPool.get(<EnemyGraphicsType>resolvedGraphicsType).return(enemy);
+        }
 
         this.enemyRemovedEvent.trigger(enemy);
     }

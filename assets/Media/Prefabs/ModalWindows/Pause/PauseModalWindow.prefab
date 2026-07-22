@@ -559,7 +559,7 @@
       "b": 253,
       "a": 255
     },
-    "_string": "PAUSE",
+    "_string": "闭关调息",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 58,
@@ -691,7 +691,7 @@
       "b": 84,
       "a": 255
     },
-    "_string": "PAUSE",
+    "_string": "闭关调息",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 58,
@@ -2019,7 +2019,7 @@
       "b": 231,
       "a": 255
     },
-    "_string": "Settings",
+    "_string": "设置",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 58,
@@ -2399,7 +2399,7 @@
       "b": 231,
       "a": 255
     },
-    "_string": "Exit",
+    "_string": "返回仙门",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 58,
@@ -2779,7 +2779,7 @@
       "b": 231,
       "a": 255
     },
-    "_string": "Continue",
+    "_string": "继续历练",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 58,
@@ -3098,7 +3098,7 @@
       "b": 0,
       "a": 255
     },
-    "_string": "Pause",
+    "_string": "闭关调息",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 40,

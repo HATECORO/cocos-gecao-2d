@@ -4,6 +4,7 @@ import { requireAppRootAsync } from "../AppRoot/AppRootUtils";
 import { MetaUpgradeSettings } from "../Game/Data/GameSettings";
 import { MetaUpgradesData } from "../Game/Data/UserData";
 import { UIButton } from "../Services/UI/Button/UIButton";
+import { formatString } from "../Services/Utils/StringUtils";
 import { GameRunner } from "./GameRunner";
 import { MenuModalLauncher } from "./ModalWindows/MenuModalLauncher";
 
@@ -23,7 +24,7 @@ export class Menu extends Component {
     private menuModalLauncher: MenuModalLauncher;
 
     public async start(): Promise<void> {
-        requireAppRootAsync();
+        await requireAppRootAsync();
         this.menuCanvas.cameraComponent = AppRoot.Instance.MainCamera;
 
         this.playBtn.InteractedEvent.on(this.startGame, this);
@@ -32,7 +33,9 @@ export class Menu extends Component {
 
         this.menuModalLauncher = new MenuModalLauncher(AppRoot.Instance.ModalWindowManager);
 
-        this.highscoreLabel.string = `Highscore: ${Math.floor(AppRoot.Instance.LiveUserData.game.highscore)}`;
+        this.highscoreLabel.string = formatString(AppRoot.Instance.TranslationData.UI_HIGHSCORE, [
+            Math.floor(AppRoot.Instance.LiveUserData.game.highscore).toString()
+        ]);
 
         this.updateGoldIndicators();
     }
@@ -41,8 +44,8 @@ export class Menu extends Component {
         this.upgradeAvailableIndicator.active = this.isUpgradeAffordable();
 
         const goldCoins = AppRoot.Instance.LiveUserData.game.goldCoins;
-        this.goldCounter.active = 0 < goldCoins;
-        this.goldLabel.string = goldCoins.toString();
+        if (this.goldCounter) this.goldCounter.active = 0 < goldCoins;
+        if (this.goldLabel) this.goldLabel.string = goldCoins.toString();
     }
 
     private isUpgradeAffordable(): boolean {

@@ -2,6 +2,7 @@ import { approx, Component, Label, NodeEventType, Sprite, _decorator } from "cc"
 import { AppRoot } from "../../../AppRoot/AppRoot";
 import { ISignal } from "../../../Services/EventSystem/ISignal";
 import { Signal } from "../../../Services/EventSystem/Signal";
+import { SystemFontAdapter } from "../../../Services/UI/SystemFontAdapter";
 import { TranslationData } from "../../Data/TranslationData";
 import { UpgradeType } from "../../Upgrades/UpgradeType";
 const { ccclass, property } = _decorator;
@@ -19,6 +20,7 @@ export class LevelUpSkill extends Component {
         this.skillTitle.string = `${translationData[`${skillType}_TITLE`]}`;
         this.skillDescription.string = `${translationData[`${skillType}_DESC`]}`;
         this.skillIcon.spriteFrame = AppRoot.Instance.GameAssets.UpgradeIcons.getIcon(skillType);
+        SystemFontAdapter.applyToTree(this.node);
         this.node.on(NodeEventType.TOUCH_START, this.chooseSkill, this);
     }
 

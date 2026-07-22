@@ -354,7 +354,7 @@
       "b": 255,
       "a": 255
     },
-    "_string": "Label \n123",
+    "_string": "功法",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 38,
@@ -486,7 +486,7 @@
       "b": 255,
       "a": 198
     },
-    "_string": "label 123456 88 444 456456t rty rt et 456 4 7897878978989789",
+    "_string": "参悟功法可提升寻道者实力",
     "_horizontalAlign": 1,
     "_verticalAlign": 0,
     "_actualFontSize": 28,
@@ -1254,7 +1254,7 @@
       "b": 255,
       "a": 130
     },
-    "_string": "Max level",
+    "_string": "大圆满",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 38,

@@ -1,4 +1,5 @@
 import { Component, instantiate, Node, Prefab, _decorator } from "cc";
+import { SystemFontAdapter } from "../UI/SystemFontAdapter";
 import { ModalWindow } from "./ModalWindow";
 const { ccclass, property } = _decorator;
 
@@ -10,6 +11,7 @@ export class ModalWindowManager extends Component {
         const windowPrefab: Prefab = this.availableWindows.find((w) => w.name === name);
         const windowNode: Node = instantiate(windowPrefab);
         windowNode.setParent(this.node);
+        SystemFontAdapter.applyToTree(windowNode);
 
         const modalWindow: ModalWindow<TParams, TResult> = <ModalWindow<TParams, TResult>>windowNode.getComponent(name);
         const result: TResult = await modalWindow.runAsync(params);
