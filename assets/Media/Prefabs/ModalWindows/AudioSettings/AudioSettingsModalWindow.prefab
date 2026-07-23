@@ -186,8 +186,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 600,
-      "height": 800
+      "width": 900,
+      "height": 1600
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -316,8 +316,8 @@
     },
     "_lscale": {
       "__type__": "cc.Vec3",
-      "x": 1,
-      "y": 1,
+      "x": 1.2,
+      "y": 1.2,
       "z": 1
     },
     "_layer": 33554432,
@@ -553,7 +553,7 @@
       "b": 253,
       "a": 255
     },
-    "_string": "音律设置",
+    "_string": "\u97f3\u5f8b\u8bbe\u7f6e",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 58,
@@ -685,7 +685,7 @@
       "b": 84,
       "a": 255
     },
-    "_string": "音律设置",
+    "_string": "\u97f3\u5f8b\u8bbe\u7f6e",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 58,
@@ -1828,7 +1828,7 @@
       "b": 231,
       "a": 255
     },
-    "_string": "音效音量",
+    "_string": "\u97f3\u6548\u97f3\u91cf",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 58,
@@ -2501,7 +2501,7 @@
       "b": 231,
       "a": 255
     },
-    "_string": "仙乐音量",
+    "_string": "\u4ed9\u4e50\u97f3\u91cf",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 58,
@@ -3187,7 +3187,7 @@
       "b": 255,
       "a": 255
     },
-    "_string": "确定",
+    "_string": "\u786e\u5b9a",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 58,
@@ -3451,8 +3451,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 510,
-      "height": 680
+      "width": 720,
+      "height": 1280
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -3520,8 +3520,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 510,
-      "height": 680
+      "width": 720,
+      "height": 1280
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",

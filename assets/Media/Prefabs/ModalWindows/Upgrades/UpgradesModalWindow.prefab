@@ -186,8 +186,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 700,
-      "height": 960
+      "width": 900,
+      "height": 1600
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -316,8 +316,8 @@
     },
     "_lscale": {
       "__type__": "cc.Vec3",
-      "x": 1,
-      "y": 1,
+      "x": 1.2,
+      "y": 1.2,
       "z": 1
     },
     "_layer": 33554432,
@@ -553,7 +553,7 @@
       "b": 253,
       "a": 255
     },
-    "_string": "功法参悟",
+    "_string": "\u529f\u6cd5\u53c2\u609f",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 58,
@@ -685,7 +685,7 @@
       "b": 84,
       "a": 255
     },
-    "_string": "功法参悟",
+    "_string": "\u529f\u6cd5\u53c2\u609f",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 58,
@@ -4152,8 +4152,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 510,
-      "height": 680
+      "width": 720,
+      "height": 1280
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -4221,8 +4221,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 510,
-      "height": 680
+      "width": 720,
+      "height": 1280
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",

@@ -45,10 +45,12 @@
   },
   "general": {
     "designResolution": {
-      "width": 510,
-      "height": 680,
-      "fitHeight": true
-    }
+      "width": 720,
+      "height": 1280,
+      "fitHeight": false,
+      "fitWidth": true
+    },
+    "highQuality": false
   },
   "__version__": "1.0.6",
   "fbx": {
@@ -58,5 +60,6 @@
   },
   "script": {
     "preserveSymlinks": true
-  }
+  },
+  "custom_joint_texture_layouts": []
 }

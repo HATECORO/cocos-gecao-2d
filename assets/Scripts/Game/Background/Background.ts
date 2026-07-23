@@ -9,7 +9,7 @@ export class Background extends Component {
     private targetNode: Node;
     private instancedBackgrounds: Node[][] = [];
 
-    private rows = 3;
+    private rows = 4;
     private columns = 3;
     private nodeSize = 512;
 
@@ -26,8 +26,8 @@ export class Background extends Component {
                 const backgroundNode = instantiate(this.backgroundPrefabs[randomIndex]);
                 backgroundNode.setParent(this.node);
 
-                const x = u * this.nodeSize - this.nodeSize + SCREEN_HALF_WIDTH;
-                const y = i * this.nodeSize - this.nodeSize + SCREEN_HALF_HEIGHT;
+                const x = (u - (this.columns - 1) / 2) * this.nodeSize + SCREEN_HALF_WIDTH;
+                const y = (i - (this.rows - 1) / 2) * this.nodeSize + SCREEN_HALF_HEIGHT;
                 backgroundNode.setWorldPosition(new Vec3(x, y, 0));
 
                 rowNodes.push(backgroundNode);

@@ -186,8 +186,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 700,
-      "height": 960
+      "width": 900,
+      "height": 1600
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -322,8 +322,8 @@
     },
     "_lscale": {
       "__type__": "cc.Vec3",
-      "x": 1,
-      "y": 1,
+      "x": 1.2,
+      "y": 1.2,
       "z": 1
     },
     "_layer": 33554432,
@@ -559,7 +559,7 @@
       "b": 253,
       "a": 255
     },
-    "_string": "闭关调息",
+    "_string": "\u95ed\u5173\u8c03\u606f",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 58,
@@ -691,7 +691,7 @@
       "b": 84,
       "a": 255
     },
-    "_string": "闭关调息",
+    "_string": "\u95ed\u5173\u8c03\u606f",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 58,
@@ -2019,7 +2019,7 @@
       "b": 231,
       "a": 255
     },
-    "_string": "设置",
+    "_string": "\u8bbe\u7f6e",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 58,
@@ -2399,7 +2399,7 @@
       "b": 231,
       "a": 255
     },
-    "_string": "返回仙门",
+    "_string": "\u8fd4\u56de\u4ed9\u95e8",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 58,
@@ -2779,7 +2779,7 @@
       "b": 231,
       "a": 255
     },
-    "_string": "继续历练",
+    "_string": "\u7ee7\u7eed\u5386\u7ec3",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 58,
@@ -3098,7 +3098,7 @@
       "b": 0,
       "a": 255
     },
-    "_string": "闭关调息",
+    "_string": "\u95ed\u5173\u8c03\u606f",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 40,
@@ -3184,8 +3184,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 510,
-      "height": 680
+      "width": 720,
+      "height": 1280
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -3253,8 +3253,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 510,
-      "height": 680
+      "width": 720,
+      "height": 1280
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",

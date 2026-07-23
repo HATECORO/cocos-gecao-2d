@@ -1,5 +1,7 @@
 declare global {
-    const ID: Y8API.ID;
+    // Loaded asynchronously by the Y8 CDN script; may be missing in preview/offline.
+    // eslint-disable-next-line no-var
+    var ID: Y8API.ID | undefined;
     interface Window {
         idAsyncInit: () => void;
     }

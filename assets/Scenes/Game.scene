@@ -197,8 +197,8 @@
     ],
     "value": {
       "__type__": "cc.Size",
-      "width": 510,
-      "height": 680
+      "width": 720,
+      "height": 1280
     }
   },
   {
@@ -389,8 +389,8 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 254.99999999999997,
-      "y": 339.99999999999994,
+      "x": 360,
+      "y": 640,
       "z": 0
     },
     "_lrot": {
@@ -491,8 +491,8 @@
     ],
     "value": {
       "__type__": "cc.Vec3",
-      "x": -319.99999999999994,
-      "y": -479.99999999999994,
+      "x": -360,
+      "y": -640,
       "z": 0
     }
   },
@@ -587,8 +587,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 640,
-      "height": 960
+      "width": 720,
+      "height": 1280
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -1929,7 +1929,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": 342.3,
+      "y": 628,
       "z": 0
     },
     "_lrot": {
@@ -1976,7 +1976,7 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -238.787,
+      "x": -343.8,
       "y": -13.496,
       "z": 0
     },
@@ -2015,7 +2015,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 600,
+      "width": 864,
       "height": 16
     },
     "_anchorPoint": {
@@ -2127,7 +2127,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 239,
+      "width": 344,
       "height": 12
     },
     "_anchorPoint": {
@@ -2227,7 +2227,7 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -235,
+      "x": -344,
       "y": -32,
       "z": 0
     },
@@ -2266,7 +2266,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 235,
+      "width": 344,
       "height": 8
     },
     "_anchorPoint": {
@@ -2327,7 +2327,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 510,
+      "width": 720,
       "height": 32
     },
     "_anchorPoint": {
@@ -2351,7 +2351,7 @@
       "__id__": 85
     },
     "_mode": 0,
-    "_totalLength": 235,
+    "_totalLength": 344,
     "_progress": 1,
     "_reverse": false,
     "_id": "5a1CWtS5hFdK4pcdIQ6qWC"
@@ -2370,7 +2370,7 @@
     "_target": null,
     "_left": 0,
     "_right": 0,
-    "_top": -2.299999999999997,
+    "_top": 12,
     "_bottom": 0,
     "_horizontalCenter": 0,
     "_verticalCenter": 0,
@@ -2408,7 +2408,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": 267,
+      "y": 560,
       "z": 0
     },
     "_lrot": {
@@ -2555,8 +2555,8 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 211.037,
-      "y": 266.236,
+      "x": 292,
+      "y": 560,
       "z": 0
     },
     "_lrot": {
@@ -2894,8 +2894,8 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -238.803,
-      "y": 266.729,
+      "x": -320,
+      "y": 560,
       "z": 0
     },
     "_lrot": {
@@ -3202,8 +3202,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 510,
-      "height": 680
+      "width": 720,
+      "height": 1280
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -3264,8 +3264,8 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -255,
-      "y": -340,
+      "x": -360,
+      "y": -640,
       "z": 0
     },
     "_lrot": {
@@ -3547,8 +3547,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 510,
-      "height": 680
+      "width": 720,
+      "height": 1280
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -3593,8 +3593,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 510,
-      "height": 680
+      "width": 720,
+      "height": 1280
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -3663,8 +3663,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 1000,
-      "height": 1000
+      "width": 2000,
+      "height": 2800
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -3724,8 +3724,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 510,
-      "height": 680
+      "width": 720,
+      "height": 1280
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",

@@ -193,8 +193,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 640,
-      "height": 960
+      "width": 900,
+      "height": 1600
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -302,8 +302,8 @@
     },
     "_lscale": {
       "__type__": "cc.Vec3",
-      "x": 1,
-      "y": 1,
+      "x": 1.2,
+      "y": 1.2,
       "z": 1
     },
     "_mobility": 0,
@@ -1182,7 +1182,7 @@
       "b": 84,
       "a": 255
     },
-    "_string": "境界突破",
+    "_string": "\u5883\u754c\u7a81\u7834",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 58,
@@ -2511,7 +2511,7 @@
       "b": 192,
       "a": 255
     },
-    "_string": "选择一门功法进行参悟",
+    "_string": "\u9009\u62e9\u4e00\u95e8\u529f\u6cd5\u8fdb\u884c\u53c2\u609f",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 38,
@@ -3106,8 +3106,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 640,
-      "height": 960
+      "width": 720,
+      "height": 1280
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -3177,8 +3177,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 510.00000000000006,
-      "height": 680
+      "width": 720,
+      "height": 1280
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",

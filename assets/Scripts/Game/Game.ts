@@ -1,4 +1,4 @@
-import { Canvas, Component, KeyCode, Vec2, _decorator, Node, approx } from "cc";
+import { Canvas, Component, KeyCode, Size, UITransform, Vec2, _decorator, Node, approx } from "cc";
 import { AppRoot } from "../AppRoot/AppRoot";
 import { requireAppRootAsync } from "../AppRoot/AppRootUtils";
 import { delay } from "../Services/Utils/AsyncUtils";
@@ -134,6 +134,7 @@ export class Game extends Component {
     private async setup(userData: UserData, settings: GameSettings, translationData: TranslationData, testValues: TestValues): Promise<void> {
         await requireAppRootAsync();
         this.gameCanvas.cameraComponent = AppRoot.Instance.MainCamera;
+        this.adaptLayoutToScreen();
 
         this.gameResult = new GameResult();
         const metaUpgrades = new MetaUpgrades(userData.game.metaUpgrades, settings.metaUpgrades);
@@ -223,6 +224,27 @@ export class Game extends Component {
             this.diagonalProjectileLauncher,
             this.haloProjectileLauncher
         );
+    }
+
+    /** Keep Game canvas / UI / blackout masks matched to the live camera view. */
+    private adaptLayoutToScreen(): void {
+        const camera = AppRoot.Instance.MainCamera;
+        this.gameUI.layoutHud(camera);
+
+        const uiTransform = this.gameUI.getComponent(UITransform);
+        const viewSize = uiTransform?.contentSize;
+
+        const canvasTransform = this.gameCanvas.getComponent(UITransform);
+        if (canvasTransform && viewSize) {
+            canvasTransform.setContentSize(viewSize);
+        }
+
+        if (this.blackScreen) {
+            const blackTransform = this.blackScreen.getComponent(UITransform);
+            if (blackTransform && viewSize) {
+                blackTransform.setContentSize(new Size(viewSize.width * 2, viewSize.height * 2));
+            }
+        }
     }
 
     private createPlayerData(settings: PlayerSettings, metaUpgrades: MetaUpgrades): PlayerData {

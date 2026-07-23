@@ -1,6 +1,7 @@
-import { Camera, Component, director, instantiate, JsonAsset, Prefab, _decorator } from "cc";
+import { Camera, Component, director, instantiate, JsonAsset, Node, Prefab, Size, UITransform, _decorator } from "cc";
 import { GameSettings } from "../Game/Data/GameSettings";
 import { GameAssets } from "../Game/Data/Assets/GameAssets";
+import { SCREEN_HALF_HEIGHT, SCREEN_HEIGHT, SCREEN_WIDTH } from "../Game/Data/GameConstants";
 import { TranslationData } from "../Game/Data/TranslationData";
 import { UserData } from "../Game/Data/UserData";
 import { AudioPlayer } from "../Services/AudioPlayer/AudioPlayer";
@@ -96,7 +97,8 @@ export class AppRoot extends Component {
     private async init(): Promise<void> {
         this.saveSystem = new SaveSystem();
         this.liveUserData = this.saveSystem.load();
-        this.analytics = new Analytics(this.y8);
+
+        this.adaptResolution();
 
         const gameAssetsNode = instantiate(this.gameAssetsPrefab);
         gameAssetsNode.setParent(this.node);
@@ -108,6 +110,52 @@ export class AppRoot extends Component {
         this.screenFader.init();
         this.screenFader.node.active = false;
 
+        // Wait for Y8 (or timeout) before analytics starts sending events.
         await this.y8.init();
+        this.analytics = new Analytics(this.y8);
+    }
+
+    /** Match UI camera and letterbox overlays to the current 720x1280 design. */
+    private adaptResolution(): void {
+        this.mainCamera.orthoHeight = SCREEN_HALF_HEIGHT;
+
+        const canvas = this.mainCamera.node.parent;
+        const canvasTransform = canvas?.getComponent(UITransform);
+        if (canvasTransform) {
+            canvasTransform.setContentSize(new Size(SCREEN_WIDTH, SCREEN_HEIGHT));
+        }
+
+        const overlayRoots = [this.modalWindowManager?.node, this.screenFader?.node];
+        for (const node of overlayRoots) {
+            const transform = node?.getComponent(UITransform);
+            if (transform) {
+                transform.setContentSize(new Size(SCREEN_WIDTH, SCREEN_HEIGHT));
+            }
+        }
+
+        const overlap = this.mainCamera.node.getChildByName("Overlap");
+        const overlapTransform = overlap?.getComponent(UITransform);
+        if (overlapTransform) {
+            overlapTransform.setContentSize(new Size(SCREEN_WIDTH, SCREEN_HEIGHT));
+        }
+
+        if (overlap) {
+            // Side curtains only — top/bottom bars cause false letterboxing over the HUD.
+            this.pinLetterbox(overlap.getChildByName("Sprite"), -SCREEN_WIDTH / 2, 0, 2000, SCREEN_HEIGHT + 800);
+            this.pinLetterbox(overlap.getChildByName("Sprite-001"), SCREEN_WIDTH / 2, 0, 2000, SCREEN_HEIGHT + 800);
+            const top = overlap.getChildByName("Sprite-002");
+            const bottom = overlap.getChildByName("Sprite-003");
+            if (top) top.active = false;
+            if (bottom) bottom.active = false;
+        }
+    }
+
+    private pinLetterbox(node: Node | null, x: number, y: number, w: number, h: number): void {
+        if (!node) return;
+        node.setPosition(x, y, 0);
+        const transform = node.getComponent(UITransform);
+        if (transform) {
+            transform.setContentSize(new Size(w, h));
+        }
     }
 }

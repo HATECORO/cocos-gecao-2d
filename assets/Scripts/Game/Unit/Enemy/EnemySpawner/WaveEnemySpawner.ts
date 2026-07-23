@@ -23,8 +23,8 @@ export class WaveEnemySpawner extends DelayedEnemySpawner {
     public delayedGameTick(deltaTime: number): void {
         this.spawnTimer.gameTick(deltaTime);
         if (this.spawnTimer.tryFinishPeriod()) {
-            const defaultPosX: number = (500 + randomRange(0, 100)) * randomPositiveOrNegative();
-            const defaultPosY: number = randomRange(0, 500) * randomPositiveOrNegative();
+            const defaultPosX: number = (650 + randomRange(0, 100)) * randomPositiveOrNegative();
+            const defaultPosY: number = randomRange(0, 600) * randomPositiveOrNegative();
 
             const enemies: Enemy[] = [];
             const side: number = Math.ceil(Math.sqrt(this.enemiesPerWave));

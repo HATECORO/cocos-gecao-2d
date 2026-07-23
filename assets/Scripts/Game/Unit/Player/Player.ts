@@ -93,8 +93,10 @@ export class Player extends Component {
 
             if (movement.x < 0) {
                 this.playerGraphics.setScale(new Vec3(1, 1, 1));
+                this.weapon.setFacingLeft(true);
             } else if (0 < movement.x) {
                 this.playerGraphics.setScale(new Vec3(-1, 1, 1));
+                this.weapon.setFacingLeft(false);
             }
         } else {
             if (this.isMoveAnimationPlaying) {
