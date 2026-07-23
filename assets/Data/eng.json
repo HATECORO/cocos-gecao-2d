@@ -35,5 +35,12 @@
     "UI_SETTINGS": "设置",
     "UI_EXIT": "返回仙门",
     "UI_CONTINUE": "继续历练",
-    "UI_MAX_LEVEL": "大圆满"
+    "UI_MAX_LEVEL": "大圆满",
+    "CHEST_REWARD_XP": "灵气 +{0}",
+    "CHEST_REWARD_SPEED": "御风 · 身法提升",
+    "CHEST_REWARD_DAMAGE": "剑意 · 威力提升",
+    "CHEST_REWARD_LEVEL_UP": "境界突破！",
+    "CHEST_REWARD_EVIL_SMALL": "邪祟现世！",
+    "CHEST_REWARD_EVIL_BOSS": "魔头降临！",
+    "CHEST_REWARD_DEMON_PORTAL": "魔洞大开！"
 }

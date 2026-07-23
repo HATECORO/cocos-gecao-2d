@@ -13,10 +13,11 @@ export class ItemSpawner extends Component {
         this.itemPool = new ObjectPool<Item>(this.itemPrefab, this.node, 5, "Item");
     }
 
-    public spawn(position: Vec3): void {
+    public spawn(position: Vec3): Item {
         const item: Item = this.itemPool.borrow();
         item.setup(position);
         item.PickupEvent.on(this.return, this);
+        return item;
     }
 
     private return(item: Item): void {

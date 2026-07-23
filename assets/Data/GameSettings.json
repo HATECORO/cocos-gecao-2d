@@ -1307,6 +1307,25 @@
     ]
   },
   "items": {
-    "healthPerPotion": 10
+    "healthPerPotion": 10,
+    "periodicChest": {
+      "cooldown": 5,
+      "minDistance": 280,
+      "maxDistance": 420,
+      "maxActive": 10,
+      "lifetimeSeconds": 30,
+      "despawnBlinkSeconds": 5,
+      "goodChance": 0.72,
+      "xpAmount": 8,
+      "speedBonus": 12,
+      "damageBonusSteps": 1,
+      "evilSmallEnemyIds": ["BasicEnemy", "BasicEnemySkeleton"],
+      "evilBossIds": ["BasicBoss"],
+      "evilBossChance": 0.25,
+      "demonPortalChance": 0.1,
+      "demonPortalDuration": 6,
+      "demonPortalSpawnInterval": 0.1,
+      "demonPortalBossChance": 0.1
+    }
   }
 }

@@ -61,6 +61,14 @@ export class Player extends Component {
         return this.regeneration;
     }
 
+    public get Speed(): number {
+        return this.speed;
+    }
+
+    public addSpeed(bonus: number): void {
+        this.speed += bonus;
+    }
+
     public get Collider(): Collider2D {
         return this.collider;
     }

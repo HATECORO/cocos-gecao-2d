@@ -16,6 +16,7 @@ import { MultiInput } from "./Input/MultiInput";
 import { VirtualJoystic } from "./Input/VirtualJoystic";
 import { ItemAttractor } from "./Items/ItemAttractor";
 import { ItemManager } from "./Items/ItemManager";
+import { PeriodicChestSpawner } from "./Items/PeriodicChestSpawner";
 import { GameModalLauncher } from "./ModalWIndows/GameModalLauncher";
 import { Pauser } from "./Pauser";
 import { TestValues } from "./TestGameRunner";
@@ -63,6 +64,7 @@ export class Game extends Component {
     private enemyMagicOrbProjectileLauncher: EnemyProjectileLauncher;
 
     private itemAttractor: ItemAttractor;
+    private periodicChestSpawner: PeriodicChestSpawner;
 
     private gamePauser: Pauser = new Pauser();
     private gameResult: GameResult;
@@ -82,7 +84,7 @@ export class Game extends Component {
     public async play(userData: UserData, settings: GameSettings, translationData: TranslationData, testValues?: TestValues): Promise<GameResult> {
         await this.setup(userData, settings, translationData, testValues);
 
-        AppRoot.Instance.Analytics.gameStart();
+        AppRoot.Instance.Analytics?.gameStart();
 
         this.gamePauser.resume();
         this.blackScreen.active = false;
@@ -91,18 +93,18 @@ export class Game extends Component {
         while (!this.gameResult.hasExitManually && this.player.Health.IsAlive) await delay(100);
 
         this.gamePauser.pause();
-        Game.instance = null;
         this.gameResult.score = this.timeAlive;
 
         if (!this.gameResult.hasExitManually) {
-            AppRoot.Instance.Analytics.goldPerRun(this.gameResult.goldCoins);
-            AppRoot.Instance.Analytics.gameEnd(this.gameResult.score);
+            AppRoot.Instance.Analytics?.goldPerRun(this.gameResult.goldCoins);
+            AppRoot.Instance.Analytics?.gameEnd(this.gameResult.score);
 
             await delay(2000);
         } else {
-            AppRoot.Instance.Analytics.gameExit(this.timeAlive);
+            AppRoot.Instance.Analytics?.gameExit(this.timeAlive);
         }
 
+        Game.instance = null;
         return this.gameResult;
     }
 
@@ -122,10 +124,16 @@ export class Game extends Component {
         this.enemyAxeProjectileLauncher.gameTick(deltaTime);
         this.enemyMagicOrbProjectileLauncher.gameTick(deltaTime);
         this.itemAttractor.gameTick(deltaTime);
+        this.periodicChestSpawner.gameTick(deltaTime);
+        this.itemManager.gameTick(deltaTime);
         this.background.gameTick();
 
         this.timeAlive += deltaTime;
         this.gameUI.updateTimeAlive(this.timeAlive);
+        this.gameUI.updateChestHud(
+            this.periodicChestSpawner.SecondsUntilNextSpawn,
+            this.periodicChestSpawner.ActiveChestWorldPosition
+        );
 
         AppRoot.Instance.MainCamera.node.setWorldPosition(this.player.node.worldPosition);
         this.gameUI.node.setWorldPosition(this.player.node.worldPosition);
@@ -207,8 +215,14 @@ export class Game extends Component {
         );
         const modalLauncher = new GameModalLauncher(AppRoot.Instance.ModalWindowManager, this.player, this.gamePauser, upgrader, translationData);
 
-        this.itemManager.init(this.enemyManager, this.player, this.gameResult, modalLauncher, settings.items);
+        this.itemManager.init(this.enemyManager, this.player, this.gameResult, modalLauncher, settings.items, translationData);
+        this.periodicChestSpawner = new PeriodicChestSpawner(
+            this.player,
+            this.itemManager.ChestSpawner,
+            this.itemManager.PeriodicChestSettings
+        );
         this.gameUI.init(this.player, modalLauncher, this.itemManager, this.gameResult);
+        this.gameUI.layoutHud(AppRoot.Instance.MainCamera);
         this.background.init(this.player.node);
 
         if (testValues) {

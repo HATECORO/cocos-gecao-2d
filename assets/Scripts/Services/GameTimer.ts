@@ -10,6 +10,10 @@ export class GameTimer {
         this.currentDelay += deltaTime;
     }
 
+    public get TimeRemaining(): number {
+        return Math.max(0, this.targetDelay - this.currentDelay);
+    }
+
     public tryFinishPeriod(): boolean {
         if (this.targetDelay <= this.currentDelay) {
             this.currentDelay = 0;

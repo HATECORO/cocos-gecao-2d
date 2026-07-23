@@ -135,4 +135,34 @@ export class EnemySettings {
 
 export class ItemSettings {
     public healthPerPotion = 0;
+    public periodicChest = new PeriodicChestSettings();
+}
+
+export class PeriodicChestSettings {
+    public cooldown = 5;
+    public minDistance = 280;
+    public maxDistance = 420;
+    /** Max periodic chests allowed on the map at once. */
+    public maxActive = 10;
+    /** Seconds before an untouched chest starts despawn blinking. */
+    public lifetimeSeconds = 30;
+    /** Blink duration before an expired chest disappears. */
+    public despawnBlinkSeconds = 5;
+    /** Chance the chest is a normal (good) reward. Rest are evil. */
+    public goodChance = 0.72;
+    public xpAmount = 8;
+    public speedBonus = 12;
+    public damageBonusSteps = 1;
+    public evilSmallEnemyIds: string[] = ["BasicEnemy", "BasicEnemySkeleton"];
+    public evilBossIds: string[] = ["BasicBoss"];
+    /** Among evil chests, chance to spawn a boss instead of a small enemy. */
+    public evilBossChance = 0.25;
+    /** Very rare chance to open a demon portal instead of a normal reward. */
+    public demonPortalChance = 0.04;
+    /** How long the portal keeps spawning enemies (seconds). */
+    public demonPortalDuration = 6;
+    /** Seconds between each enemy emerging from the portal. */
+    public demonPortalSpawnInterval = 0.1;
+    /** Among portal spawns, chance the next enemy is a boss. */
+    public demonPortalBossChance = 0.1;
 }

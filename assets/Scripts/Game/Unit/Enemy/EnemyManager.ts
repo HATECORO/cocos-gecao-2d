@@ -66,6 +66,11 @@ export class EnemyManager extends Component {
         return this.enemySpawner.EnemyRemovedEvent;
     }
 
+    /** Spawn an enemy at an offset from the player (used by evil chests, etc.). */
+    public spawnEnemy(positionX: number, positionY: number, id: string): Enemy {
+        return this.enemySpawner.spawnNewEnemy(positionX, positionY, id);
+    }
+
     private onEnemyAdded(enemy: Enemy): void {
         this.getEnemyMover(enemy).addEnemy(enemy);
     }

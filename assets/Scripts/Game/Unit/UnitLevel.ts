@@ -24,6 +24,14 @@ export class UnitLevel {
         return this.requiredXPs[this.currentLevel];
     }
 
+    /** Instantly gain one level (triggers level-up UI via LevelUpEvent). */
+    public forceLevelUp(): void {
+        if (this.requiredXPs.length <= this.currentLevel) return;
+        this.xp = 0;
+        this.currentLevel++;
+        this.levelUpEvent.trigger(this.currentLevel);
+    }
+
     public get LevelUpEvent(): ISignal<number> {
         return this.levelUpEvent;
     }

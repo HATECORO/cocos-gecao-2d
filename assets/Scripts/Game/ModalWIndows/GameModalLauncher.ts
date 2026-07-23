@@ -46,7 +46,7 @@ export class GameModalLauncher {
         const shouldExit = await this.modalWindowManager.showModal<ModalWindowManager, boolean>(GameModalWindowTypes.Pause, this.modalWindowManager);
 
         if (shouldExit) {
-            Game.Instance.exitGame();
+            Game.Instance?.exitGame();
         } else {
             this.gamePauser.resume();
         }

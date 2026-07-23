@@ -1,6 +1,7 @@
-import { Camera, Component, Label, Node, ProgressBar, Size, UITransform, Widget, _decorator } from "cc";
+import { Camera, Color, Component, Graphics, Label, Node, ProgressBar, Size, UITransform, Vec3, Widget, _decorator } from "cc";
 import { SCREEN_HALF_HEIGHT, SCREEN_HEIGHT, SCREEN_WIDTH } from "../Data/GameConstants";
 import { UIButton } from "../../Services/UI/Button/UIButton";
+import { getDegreeAngleFromDirection } from "../../Services/Utils/MathUtils";
 import { GameResult } from "../Game";
 import { ItemManager } from "../Items/ItemManager";
 import { ItemType } from "../Items/ItemType";
@@ -20,8 +21,16 @@ export class GameUI extends Component {
     private playerLevel: UnitLevel;
     private modalLauncher: GameModalLauncher;
     private gameResult: GameResult;
+    private player: Player;
+
+    private chestCountdownLabel: Label | null = null;
+    private chestCountdownIcon: Node | null = null;
+    private chestArrowNode: Node | null = null;
+    private hudHalfW = SCREEN_WIDTH / 2;
+    private hudHalfH = SCREEN_HALF_HEIGHT;
 
     public init(player: Player, modalLauncher: GameModalLauncher, itemManager: ItemManager, gameResult: GameResult): void {
+        this.player = player;
         this.playerLevel = player.Level;
         this.modalLauncher = modalLauncher;
         this.gameResult = gameResult;
@@ -34,6 +43,7 @@ export class GameUI extends Component {
         this.xpBar.progress = 0;
 
         this.pauseBtn.InteractedEvent.on(this.showPauseWindow, this);
+        this.ensureChestHud();
     }
 
     /**
@@ -50,6 +60,8 @@ export class GameUI extends Component {
         const halfH = SCREEN_HALF_HEIGHT;
         const viewW = halfW * 2;
         const viewH = SCREEN_HEIGHT;
+        this.hudHalfW = halfW;
+        this.hudHalfH = halfH;
 
         const rootTransform = this.getComponent(UITransform);
         if (rootTransform) {
@@ -101,6 +113,154 @@ export class GameUI extends Component {
         if (timer) {
             timer.setPosition(0, halfH - edgeMargin, 0);
         }
+
+        this.ensureChestHud();
+        if (this.chestCountdownLabel) {
+            this.chestCountdownLabel.node.setPosition(28, halfH - edgeMargin - 52, 0);
+        }
+        if (this.chestCountdownIcon) {
+            this.chestCountdownIcon.setPosition(-28, halfH - edgeMargin - 52, 0);
+        }
+    }
+
+    /** Update chest countdown text and direction arrow toward the active periodic chest. */
+    public updateChestHud(secondsUntilSpawn: number, chestWorldPos: Vec3 | null): void {
+        this.ensureChestHud();
+        if (!this.chestCountdownLabel || !this.chestArrowNode) return;
+
+        if (chestWorldPos) {
+            this.chestCountdownLabel.color = new Color(255, 214, 64, 255);
+            this.updateChestArrow(chestWorldPos);
+        } else {
+            this.chestCountdownLabel.color = new Color(255, 255, 255, 255);
+            this.chestArrowNode.active = false;
+        }
+        this.chestCountdownLabel.string = `${Math.ceil(secondsUntilSpawn)}`;
+    }
+
+    private ensureChestHud(): void {
+        const topUI = this.node.getChildByName("TopUI");
+        if (!topUI) return;
+
+        if (!this.chestCountdownLabel) {
+            let countdownNode = topUI.getChildByName("ChestCountdown");
+            if (!countdownNode) {
+                countdownNode = new Node("ChestCountdown");
+                topUI.addChild(countdownNode);
+                countdownNode.layer = topUI.layer;
+                const transform = countdownNode.addComponent(UITransform);
+                transform.setContentSize(new Size(120, 40));
+                transform.setAnchorPoint(0.5, 0.5);
+            }
+
+            let label = countdownNode.getComponent(Label);
+            if (!label) {
+                label = countdownNode.addComponent(Label);
+            }
+            label.string = "60";
+            label.fontSize = 36;
+            label.lineHeight = 40;
+            label.horizontalAlign = Label.HorizontalAlign.LEFT;
+            label.verticalAlign = Label.VerticalAlign.CENTER;
+            label.color = new Color(255, 255, 255, 255);
+            if (this.timeAliveText?.font) {
+                label.font = this.timeAliveText.font;
+                label.useSystemFont = false;
+            }
+            this.chestCountdownLabel = label;
+        }
+
+        if (!this.chestCountdownIcon) {
+            let iconNode = topUI.getChildByName("ChestCountdownIcon");
+            if (!iconNode) {
+                iconNode = new Node("ChestCountdownIcon");
+                topUI.addChild(iconNode);
+                iconNode.layer = topUI.layer;
+                const transform = iconNode.addComponent(UITransform);
+                transform.setContentSize(new Size(28, 24));
+                transform.setAnchorPoint(0.5, 0.5);
+
+                const graphics = iconNode.addComponent(Graphics);
+                // Simple chest silhouette for HUD recognition.
+                graphics.fillColor = new Color(196, 132, 48, 255);
+                graphics.rect(-11, -8, 22, 14);
+                graphics.fill();
+                graphics.fillColor = new Color(255, 196, 72, 255);
+                graphics.rect(-12, 2, 24, 8);
+                graphics.fill();
+                graphics.fillColor = new Color(255, 230, 120, 255);
+                graphics.rect(-2, -4, 4, 10);
+                graphics.fill();
+            }
+            this.chestCountdownIcon = iconNode;
+        }
+
+        if (!this.chestArrowNode) {
+            let arrowNode = this.node.getChildByName("ChestArrow");
+            if (!arrowNode) {
+                arrowNode = new Node("ChestArrow");
+                this.node.addChild(arrowNode);
+                arrowNode.layer = this.node.layer;
+                const transform = arrowNode.addComponent(UITransform);
+                transform.setContentSize(new Size(40, 40));
+                transform.setAnchorPoint(0.5, 0.5);
+
+                const graphics = arrowNode.addComponent(Graphics);
+                graphics.fillColor = new Color(255, 214, 64, 255);
+                // Arrow pointing up (+Y); rotate with node.angle toward the chest.
+                graphics.moveTo(0, 18);
+                graphics.lineTo(12, -10);
+                graphics.lineTo(4, -10);
+                graphics.lineTo(4, -18);
+                graphics.lineTo(-4, -18);
+                graphics.lineTo(-4, -10);
+                graphics.lineTo(-12, -10);
+                graphics.close();
+                graphics.fill();
+
+                graphics.strokeColor = new Color(40, 20, 0, 220);
+                graphics.lineWidth = 2;
+                graphics.moveTo(0, 18);
+                graphics.lineTo(12, -10);
+                graphics.lineTo(4, -10);
+                graphics.lineTo(4, -18);
+                graphics.lineTo(-4, -18);
+                graphics.lineTo(-4, -10);
+                graphics.lineTo(-12, -10);
+                graphics.close();
+                graphics.stroke();
+            }
+            arrowNode.active = false;
+            this.chestArrowNode = arrowNode;
+        }
+    }
+
+    private updateChestArrow(chestWorldPos: Vec3): void {
+        if (!this.chestArrowNode || !this.player) return;
+
+        const playerPos = this.player.node.worldPosition;
+        const dx = chestWorldPos.x - playerPos.x;
+        const dy = chestWorldPos.y - playerPos.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+
+        // Hide arrow when the chest is already very close / on top of the player.
+        if (distance < 70) {
+            this.chestArrowNode.active = false;
+            return;
+        }
+
+        this.chestArrowNode.active = true;
+
+        // Arrow art points up (+Y). atan2 degrees are 0=right, 90=up.
+        const angle = getDegreeAngleFromDirection(dx, dy) - 90;
+        this.chestArrowNode.angle = angle;
+
+        const dirX = dx / distance;
+        const dirY = dy / distance;
+        // Keep the arrow inside the visible HUD, just inside the screen edge.
+        const radius = Math.min(this.hudHalfW, this.hudHalfH) - 90;
+        const arrowRadius = Math.min(radius, Math.max(90, distance * 0.35));
+        this.chestArrowNode.setPosition(dirX * arrowRadius, dirY * arrowRadius, 0);
     }
 
     private layoutXpBarFill(xpBarNode: Node, xpWidth: number): void {
@@ -160,7 +320,7 @@ export class GameUI extends Component {
     }
 
     private showPauseWindow(): void {
-        console.log("Show pause window");
+        if (!this.player?.Health?.IsAlive) return;
         this.modalLauncher.showPauseModal();
     }
 

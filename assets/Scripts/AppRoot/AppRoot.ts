@@ -110,7 +110,10 @@ export class AppRoot extends Component {
         this.screenFader.init();
         this.screenFader.node.active = false;
 
-        // Wait for Y8 (or timeout) before analytics starts sending events.
+        // Available immediately so Game/TestGameRunner never hit undefined Analytics.
+        this.analytics = new Analytics(null);
+
+        // Wait for Y8 (or timeout), then bind the real SDK for event sending.
         await this.y8.init();
         this.analytics = new Analytics(this.y8);
     }

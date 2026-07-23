@@ -25,7 +25,7 @@ export class TestGameRunner extends Component {
     }
 
     public async playTestGameAsync(): Promise<void> {
-        while (Game.Instance == null || AppRoot.Instance == null) await delay(100);
+        while (Game.Instance == null || AppRoot.Instance == null || AppRoot.Instance.Analytics == null) await delay(100);
 
         const testUserData = new UserData();
         testUserData.game.metaUpgrades.healthLevel = this.maxHpLevel;
