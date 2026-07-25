@@ -19,6 +19,22 @@ export class PlayerSettings {
     public haloLauncher: HaloLauncherSettings = new HaloLauncherSettings();
     public horizontalLauncher: WaveLauncherSettings = new WaveLauncherSettings();
     public diagonalLauncher: WaveLauncherSettings = new WaveLauncherSettings();
+    /** Level-gated visual forms (sword flight, cloud ride, etc.). */
+    public forms: PlayerFormSettings[] = [];
+}
+
+export class PlayerFormSettings {
+    public id = "default";
+    /** UnitLevel value required to unlock this form (境界突破后的等级). 2 = 第二次突破后换皮. */
+    public unlockLevel = 0;
+    /** resources path, e.g. PlayerForms/swordFlight (with idle/ and move/ children). Empty = base Animation clips. */
+    public resourcePath = "";
+    /** Optional direct SpriteFrame UUIDs (more reliable than resources.loadDir). */
+    public idleFrameUuids: string[] = [];
+    public moveFrameUuids: string[] = [];
+    public frameRate = 8;
+    /** Hide melee weapon node while this form is active (sword already in sprite). */
+    public hideWeapon = false;
 }
 
 export class WeaponSettings {

@@ -32,6 +32,10 @@ export class UnitLevel {
         this.levelUpEvent.trigger(this.currentLevel);
     }
 
+    public get Level(): number {
+        return this.currentLevel;
+    }
+
     public get LevelUpEvent(): ISignal<number> {
         return this.levelUpEvent;
     }

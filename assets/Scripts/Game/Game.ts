@@ -275,6 +275,7 @@ export class Game extends Component {
         playerData.strikeDelay = settings.weapon.strikeDelay;
 
         playerData.magnetDuration = settings.magnetDuration;
+        playerData.forms = settings.forms ?? [];
 
         return playerData;
     }

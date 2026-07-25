@@ -25,6 +25,34 @@
     "regenerationDelay": 5,
     "collisionDelay": 0.5,
     "magnetDuration": 6,
+    "forms": [
+      {
+        "id": "default",
+        "unlockLevel": 0,
+        "resourcePath": "",
+        "frameRate": 8,
+        "hideWeapon": false
+      },
+      {
+        "id": "swordFlight",
+        "unlockLevel": 2,
+        "resourcePath": "PlayerForms/swordFlight",
+        "idleFrameUuids": [
+          "9d71406c-67f2-4418-895a-6f99438bf348@f9941",
+          "27fb7c1e-9ab3-4c26-8a58-9754c3a99e1c@f9941",
+          "25891d0d-fb30-46da-b2db-727884edfc6a@f9941",
+          "886403a1-0aae-4167-a2be-e4da40526fb0@f9941"
+        ],
+        "moveFrameUuids": [
+          "2d4a349f-0111-4ae5-a8ce-d838eef47cea@f9941",
+          "7606401f-eb9e-46a7-baff-4a8722eccfa6@f9941",
+          "816d542a-c228-4519-8fd8-8db981a453f5@f9941",
+          "3d47a181-68f6-4a87-b220-fc7bb8b5f21b@f9941"
+        ],
+        "frameRate": 8,
+        "hideWeapon": true
+      }
+    ],
     "weapon": {
       "strikeDelay": 2,
       "damage": 2

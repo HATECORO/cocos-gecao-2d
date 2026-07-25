@@ -1,9 +1,11 @@
-import { Animation, Node, BoxCollider2D, Collider2D, Component, Vec2, Vec3, _decorator, Details, Sprite, Color } from "cc";
+import { Animation, Node, BoxCollider2D, Collider2D, Component, Vec2, Vec3, _decorator, Sprite, Color } from "cc";
 import { delay } from "../../../Services/Utils/AsyncUtils";
+import { PlayerFormSettings } from "../../Data/GameSettings";
 import { IInput } from "../../Input/IInput";
 import { UnitHealth } from "../UnitHealth";
 import { UnitLevel } from "../UnitLevel";
 import { Magnet } from "./Magnet";
+import { PlayerFormController } from "./PlayerFormController";
 import { PlayerRegeneration } from "./PlayerRegeneration";
 import { PlayerUI } from "./PlayerUI/PlayerUI";
 import { Weapon } from "./Weapon/Weapon";
@@ -25,6 +27,7 @@ export class Player extends Component {
     private level: UnitLevel;
     private regeneration: PlayerRegeneration;
     private speed: number;
+    private formController: PlayerFormController;
 
     private isMoveAnimationPlaying = false;
 
@@ -39,6 +42,12 @@ export class Player extends Component {
         this.magnet.init(data.magnetDuration);
         this.health.HealthPointsChangeEvent.on(this.animateHpChange, this);
         this.playerUI.init(this.health);
+
+        this.formController = new PlayerFormController(this.animation, this.sprite, this.weapon.node, data.forms ?? []);
+        this.level.LevelUpEvent.on(this.onLevelUp, this);
+        // Seed current level (0) so preload completion can re-apply if we already leveled.
+        this.formController.onLevelChanged(this.level.Level);
+        this.formController.preload().catch((err) => console.error("Player form preload failed", err));
     }
 
     public get Health(): UnitHealth {
@@ -75,9 +84,14 @@ export class Player extends Component {
 
     public gameTick(deltaTime: number): void {
         this.move(deltaTime);
+        this.formController?.gameTick(deltaTime);
         this.weapon.gameTick(deltaTime);
         this.magnet.gameTick(deltaTime);
         this.regeneration.gameTick(deltaTime);
+    }
+
+    private onLevelUp(level: number): void {
+        this.formController?.onLevelChanged(level);
     }
 
     private move(deltaTime: number): void {
@@ -96,7 +110,7 @@ export class Player extends Component {
 
             if (!this.isMoveAnimationPlaying) {
                 this.isMoveAnimationPlaying = true;
-                this.animation.play("Move");
+                this.formController?.setMoving(true);
             }
 
             if (movement.x < 0) {
@@ -109,7 +123,7 @@ export class Player extends Component {
         } else {
             if (this.isMoveAnimationPlaying) {
                 this.isMoveAnimationPlaying = false;
-                this.animation.play("Idle");
+                this.formController?.setMoving(false);
             }
         }
     }
@@ -125,6 +139,7 @@ export class Player extends Component {
         this.sprite.color = Color.WHITE;
 
         if (!this.health.IsAlive) {
+            this.animation.enabled = true;
             this.animation.play("Die");
         }
     }
@@ -144,4 +159,7 @@ export class PlayerData {
 
     // Magnet
     public magnetDuration = 0;
+
+    // Visual forms
+    public forms: PlayerFormSettings[] = [];
 }
