@@ -51,6 +51,26 @@
         ],
         "frameRate": 8,
         "hideWeapon": true
+      },
+      {
+        "id": "goldenImmortal",
+        "unlockLevel": 4,
+        "resourcePath": "PlayerForms/goldenImmortal",
+        "idleFrameUuids": [
+          "fbd4e736-4ec7-4fcf-8966-b35afe78af4a@f9941",
+          "6abcd66c-3eb3-4c63-a25c-d01e9fbdf471@f9941",
+          "b8d9cae8-e26b-49db-be7f-f516f59ec42e@f9941",
+          "f7f3f9a9-d492-4a0d-a810-ffa1a0a71863@f9941"
+        ],
+        "moveFrameUuids": [
+          "34b97fe3-d6ab-4ea9-af00-09d8c9649a3b@f9941",
+          "5c58d70b-1efb-4d40-9a41-8f6ed75756a6@f9941",
+          "65d1a396-9ddf-45fd-990d-730231434c32@f9941",
+          "6c97bc95-5b31-4579-b23a-ca9fbb3400cb@f9941"
+        ],
+        "frameRate": 8,
+        "hideWeapon": true,
+        "goldenAura": true
       }
     ],
     "weapon": {

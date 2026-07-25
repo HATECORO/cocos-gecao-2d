@@ -1,5 +1,6 @@
 import { Animation, Node, Sprite, SpriteFrame, assetManager, resources } from "cc";
 import { PlayerFormSettings } from "../../Data/GameSettings";
+import { PlayerFormAura } from "./PlayerFormAura";
 
 type FormFrames = { idle: SpriteFrame[]; move: SpriteFrame[] };
 
@@ -16,11 +17,13 @@ export class PlayerFormController {
     private loaded = new Map<string, FormFrames>();
     private pendingLevel = 0;
     private ready = false;
+    private aura: PlayerFormAura | null = null;
 
     public constructor(
         private animation: Animation,
         private sprite: Sprite,
         private weaponNode: Node | null,
+        private graphicsHost: Node | null,
         private forms: PlayerFormSettings[]
     ) {}
 
@@ -88,6 +91,7 @@ export class PlayerFormController {
         const wantManual = !!form.resourcePath || !!(form.idleFrameUuids?.length && form.moveFrameUuids?.length);
 
         if (this.currentFormId === form.id && this.usingManualAnim === (wantManual && hasFrames)) {
+            this.setAuraEnabled(!!form.goldenAura && hasFrames);
             return;
         }
 
@@ -102,6 +106,7 @@ export class PlayerFormController {
 
         if (!wantManual || !hasFrames) {
             this.usingManualAnim = false;
+            this.setAuraEnabled(false);
             if (this.animation) {
                 this.animation.enabled = true;
                 this.animation.play(this.isMoving ? "Move" : "Idle");
@@ -121,7 +126,20 @@ export class PlayerFormController {
             this.animation.enabled = false;
         }
         this.applyCurrentFrame(true);
-        console.log(`Player form switched to ${form.id} (unlockLevel ${form.unlockLevel}, current level applied)`);
+        this.setAuraEnabled(!!form.goldenAura);
+        console.log(`Player form switched to ${form.id} (unlockLevel ${form.unlockLevel}, goldenAura=${!!form.goldenAura})`);
+    }
+
+    private setAuraEnabled(enabled: boolean): void {
+        if (!enabled) {
+            this.aura?.stop();
+            return;
+        }
+        if (!this.graphicsHost) return;
+        if (!this.aura) {
+            this.aura = this.graphicsHost.getComponent(PlayerFormAura) ?? this.graphicsHost.addComponent(PlayerFormAura);
+        }
+        this.aura.ensurePlaying();
     }
 
     private applyCurrentFrame(force: boolean): void {

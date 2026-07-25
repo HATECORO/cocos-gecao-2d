@@ -35,6 +35,8 @@ export class PlayerFormSettings {
     public frameRate = 8;
     /** Hide melee weapon node while this form is active (sword already in sprite). */
     public hideWeapon = false;
+    /** Show golden particle aura around the player while this form is active. */
+    public goldenAura = false;
 }
 
 export class WeaponSettings {

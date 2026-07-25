@@ -43,7 +43,13 @@ export class Player extends Component {
         this.health.HealthPointsChangeEvent.on(this.animateHpChange, this);
         this.playerUI.init(this.health);
 
-        this.formController = new PlayerFormController(this.animation, this.sprite, this.weapon.node, data.forms ?? []);
+        this.formController = new PlayerFormController(
+            this.animation,
+            this.sprite,
+            this.weapon.node,
+            this.playerGraphics,
+            data.forms ?? []
+        );
         this.level.LevelUpEvent.on(this.onLevelUp, this);
         // Seed current level (0) so preload completion can re-apply if we already leveled.
         this.formController.onLevelChanged(this.level.Level);
