@@ -85,7 +85,8 @@ export class PlayerCollisionSystem {
     }
 
     private resolveItemContact(xpCollider: Collider2D): void {
-        console.log("Collided with item");
-        this.itemManager.pickupItem(xpCollider.node.getComponent(Item));
+        const item = xpCollider.node.getComponent(Item);
+        if (!item || item.IsClaimed) return;
+        this.itemManager.pickupItem(item);
     }
 }

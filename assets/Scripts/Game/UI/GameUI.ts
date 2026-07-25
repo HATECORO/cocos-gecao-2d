@@ -26,6 +26,7 @@ export class GameUI extends Component {
     private chestCountdownLabel: Label | null = null;
     private chestCountdownIcon: Node | null = null;
     private chestArrowNode: Node | null = null;
+    private caveArrowNode: Node | null = null;
     private hudHalfW = SCREEN_WIDTH / 2;
     private hudHalfH = SCREEN_HALF_HEIGHT;
 
@@ -44,6 +45,7 @@ export class GameUI extends Component {
 
         this.pauseBtn.InteractedEvent.on(this.showPauseWindow, this);
         this.ensureChestHud();
+        this.ensureCaveHud();
     }
 
     /**
@@ -130,12 +132,24 @@ export class GameUI extends Component {
 
         if (chestWorldPos) {
             this.chestCountdownLabel.color = new Color(255, 214, 64, 255);
-            this.updateChestArrow(chestWorldPos);
+            this.updateDirectionalArrow(this.chestArrowNode, chestWorldPos);
         } else {
             this.chestCountdownLabel.color = new Color(255, 255, 255, 255);
             this.chestArrowNode.active = false;
         }
         this.chestCountdownLabel.string = `${Math.ceil(secondsUntilSpawn)}`;
+    }
+
+    /** Teal arrow pointing at the nearest unclaimed cave dwelling. */
+    public updateCaveHud(caveWorldPos: Vec3 | null): void {
+        this.ensureCaveHud();
+        if (!this.caveArrowNode) return;
+
+        if (caveWorldPos) {
+            this.updateDirectionalArrow(this.caveArrowNode, caveWorldPos, 78);
+        } else {
+            this.caveArrowNode.active = false;
+        }
     }
 
     private ensureChestHud(): void {
@@ -235,32 +249,69 @@ export class GameUI extends Component {
         }
     }
 
-    private updateChestArrow(chestWorldPos: Vec3): void {
-        if (!this.chestArrowNode || !this.player) return;
+    private ensureCaveHud(): void {
+        if (this.caveArrowNode?.isValid) return;
+
+        let arrowNode = this.node.getChildByName("CaveArrow");
+        if (!arrowNode) {
+            arrowNode = new Node("CaveArrow");
+            this.node.addChild(arrowNode);
+            arrowNode.layer = this.node.layer;
+            const transform = arrowNode.addComponent(UITransform);
+            transform.setContentSize(new Size(40, 40));
+            transform.setAnchorPoint(0.5, 0.5);
+
+            const graphics = arrowNode.addComponent(Graphics);
+            graphics.fillColor = new Color(96, 220, 255, 255);
+            graphics.moveTo(0, 18);
+            graphics.lineTo(12, -10);
+            graphics.lineTo(4, -10);
+            graphics.lineTo(4, -18);
+            graphics.lineTo(-4, -18);
+            graphics.lineTo(-4, -10);
+            graphics.lineTo(-12, -10);
+            graphics.close();
+            graphics.fill();
+
+            graphics.strokeColor = new Color(10, 40, 60, 220);
+            graphics.lineWidth = 2;
+            graphics.moveTo(0, 18);
+            graphics.lineTo(12, -10);
+            graphics.lineTo(4, -10);
+            graphics.lineTo(4, -18);
+            graphics.lineTo(-4, -18);
+            graphics.lineTo(-4, -10);
+            graphics.lineTo(-12, -10);
+            graphics.close();
+            graphics.stroke();
+        }
+        arrowNode.active = false;
+        this.caveArrowNode = arrowNode;
+    }
+
+    private updateDirectionalArrow(arrowNode: Node, targetWorldPos: Vec3, hideDistance = 70): void {
+        if (!this.player) return;
 
         const playerPos = this.player.node.worldPosition;
-        const dx = chestWorldPos.x - playerPos.x;
-        const dy = chestWorldPos.y - playerPos.y;
+        const dx = targetWorldPos.x - playerPos.x;
+        const dy = targetWorldPos.y - playerPos.y;
         const distance = Math.sqrt(dx * dx + dy * dy);
 
-        // Hide arrow when the chest is already very close / on top of the player.
-        if (distance < 70) {
-            this.chestArrowNode.active = false;
+        if (distance < hideDistance) {
+            arrowNode.active = false;
             return;
         }
 
-        this.chestArrowNode.active = true;
-
-        // Arrow art points up (+Y). atan2 degrees are 0=right, 90=up.
-        const angle = getDegreeAngleFromDirection(dx, dy) - 90;
-        this.chestArrowNode.angle = angle;
+        arrowNode.active = true;
+        arrowNode.angle = getDegreeAngleFromDirection(dx, dy) - 90;
 
         const dirX = dx / distance;
         const dirY = dy / distance;
-        // Keep the arrow inside the visible HUD, just inside the screen edge.
         const radius = Math.min(this.hudHalfW, this.hudHalfH) - 90;
         const arrowRadius = Math.min(radius, Math.max(90, distance * 0.35));
-        this.chestArrowNode.setPosition(dirX * arrowRadius, dirY * arrowRadius, 0);
+        // Offset cave arrow slightly so it does not fully overlap the chest arrow.
+        const radialBias = arrowNode.name === "CaveArrow" ? 18 : 0;
+        arrowNode.setPosition(dirX * (arrowRadius - radialBias), dirY * (arrowRadius - radialBias), 0);
     }
 
     private layoutXpBarFill(xpBarNode: Node, xpWidth: number): void {

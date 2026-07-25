@@ -1,6 +1,7 @@
 import { Collider2D, Contact2DType } from "cc";
 import { Item } from "../Items/Item";
 import { ItemAttractor } from "../Items/ItemAttractor";
+import { ItemType } from "../Items/ItemType";
 import { Magnet } from "../Unit/Player/Magnet";
 
 export class MagnetCollisionSystem {
@@ -9,6 +10,8 @@ export class MagnetCollisionSystem {
     }
 
     private onMagnetContactBegin(_selfCollider: Collider2D, otherCollider: Collider2D): void {
-        this.itemAttractor.addItem(otherCollider.getComponent(Item));
+        const item = otherCollider.getComponent(Item);
+        if (!item || item.ItemType === ItemType.CaveDwelling) return;
+        this.itemAttractor.addItem(item);
     }
 }

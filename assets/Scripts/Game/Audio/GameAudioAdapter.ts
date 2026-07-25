@@ -95,6 +95,7 @@ export class GameAudioAdapter extends Component {
                 clipToPlay = this.magnetPickup;
                 break;
             case ItemType.Chest:
+            case ItemType.CaveDwelling:
                 clipToPlay = this.chestPickup;
                 break;
             default:

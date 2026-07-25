@@ -16,6 +16,7 @@ import { MultiInput } from "./Input/MultiInput";
 import { VirtualJoystic } from "./Input/VirtualJoystic";
 import { ItemAttractor } from "./Items/ItemAttractor";
 import { ItemManager } from "./Items/ItemManager";
+import { CaveDwellingSpawner } from "./Items/CaveDwellingSpawner";
 import { PeriodicChestSpawner } from "./Items/PeriodicChestSpawner";
 import { GameModalLauncher } from "./ModalWIndows/GameModalLauncher";
 import { Pauser } from "./Pauser";
@@ -65,6 +66,7 @@ export class Game extends Component {
 
     private itemAttractor: ItemAttractor;
     private periodicChestSpawner: PeriodicChestSpawner;
+    private caveDwellingSpawner: CaveDwellingSpawner;
 
     private gamePauser: Pauser = new Pauser();
     private gameResult: GameResult;
@@ -125,6 +127,7 @@ export class Game extends Component {
         this.enemyMagicOrbProjectileLauncher.gameTick(deltaTime);
         this.itemAttractor.gameTick(deltaTime);
         this.periodicChestSpawner.gameTick(deltaTime);
+        this.caveDwellingSpawner.gameTick(deltaTime);
         this.itemManager.gameTick(deltaTime);
         this.background.gameTick();
 
@@ -134,6 +137,7 @@ export class Game extends Component {
             this.periodicChestSpawner.SecondsUntilNextSpawn,
             this.periodicChestSpawner.ActiveChestWorldPosition
         );
+        this.gameUI.updateCaveHud(this.caveDwellingSpawner.ActiveCaveWorldPosition);
 
         AppRoot.Instance.MainCamera.node.setWorldPosition(this.player.node.worldPosition);
         this.gameUI.node.setWorldPosition(this.player.node.worldPosition);
@@ -220,6 +224,12 @@ export class Game extends Component {
             this.player,
             this.itemManager.ChestSpawner,
             this.itemManager.PeriodicChestSettings
+        );
+        this.caveDwellingSpawner = new CaveDwellingSpawner(
+            this.player,
+            this.itemManager.node,
+            this.itemManager.CaveDwellingSettings,
+            this.itemManager
         );
         this.gameUI.init(this.player, modalLauncher, this.itemManager, this.gameResult);
         this.gameUI.layoutHud(AppRoot.Instance.MainCamera);

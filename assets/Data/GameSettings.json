@@ -1374,6 +1374,13 @@
       "demonPortalDuration": 6,
       "demonPortalSpawnInterval": 0.1,
       "demonPortalBossChance": 0.1
+    },
+    "caveDwelling": {
+      "firstSpawnDelay": 5,
+      "cooldown": 30,
+      "marginOutsideView": 60,
+      "extraDistance": 140,
+      "maxActive": 10
     }
   }
 }

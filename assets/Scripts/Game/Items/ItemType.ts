@@ -3,5 +3,6 @@ export enum ItemType {
     Gold,
     HealthPotion,
     Magnet,
-    Chest
+    Chest,
+    CaveDwelling
 }

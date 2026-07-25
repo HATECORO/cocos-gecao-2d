@@ -3,6 +3,7 @@ import { ISignal } from "../../../Services/EventSystem/ISignal";
 import { Signal } from "../../../Services/EventSystem/Signal";
 import { delay } from "../../../Services/Utils/AsyncUtils";
 import { EnemySettings } from "../../Data/GameSettings";
+import { MapObstacle } from "../../Items/MapObstacle";
 import { UnitHealth } from "../UnitHealth";
 import { EnemyMovementType } from "./EnemyMovementType";
 
@@ -112,9 +113,10 @@ export class Enemy extends Component {
     }
 
     public gameTick(move: Vec3, deltaTime: number): void {
-        const newPosition: Vec3 = this.node.worldPosition;
+        const newPosition: Vec3 = this.node.worldPosition.clone();
         newPosition.x += move.x * this.speedX * deltaTime;
         newPosition.y += move.y * this.speedY * deltaTime;
+        MapObstacle.resolve(newPosition, 12);
 
         if (move.x < 0) {
             this.sprite.node.setScale(-1, 1, 1);

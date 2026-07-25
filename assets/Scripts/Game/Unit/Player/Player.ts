@@ -2,6 +2,7 @@ import { Animation, Node, BoxCollider2D, Collider2D, Component, Vec2, Vec3, _dec
 import { delay } from "../../../Services/Utils/AsyncUtils";
 import { PlayerFormSettings } from "../../Data/GameSettings";
 import { IInput } from "../../Input/IInput";
+import { MapObstacle } from "../../Items/MapObstacle";
 import { UnitHealth } from "../UnitHealth";
 import { UnitLevel } from "../UnitLevel";
 import { Magnet } from "./Magnet";
@@ -108,9 +109,10 @@ export class Player extends Component {
             movement.x *= deltaTime * this.speed;
             movement.y *= deltaTime * this.speed;
 
-            const newPosition: Vec3 = this.node.worldPosition;
+            const newPosition: Vec3 = this.node.worldPosition.clone();
             newPosition.x += movement.x;
             newPosition.y += movement.y;
+            MapObstacle.resolve(newPosition, 16);
 
             this.node.setWorldPosition(newPosition);
 

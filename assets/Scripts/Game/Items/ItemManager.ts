@@ -2,7 +2,7 @@ import { Color, Component, Label, Node, ParticleSystem2D, Sprite, UITransform, V
 import { ISignal } from "../../Services/EventSystem/ISignal";
 import { Signal } from "../../Services/EventSystem/Signal";
 import { delay } from "../../Services/Utils/AsyncUtils";
-import { ItemSettings, PeriodicChestSettings } from "../Data/GameSettings";
+import { CaveDwellingSettings, ItemSettings, PeriodicChestSettings } from "../Data/GameSettings";
 import { TranslationData } from "../Data/TranslationData";
 import { GameResult } from "../Game";
 import { GameModalLauncher } from "../ModalWIndows/GameModalLauncher";
@@ -34,6 +34,7 @@ export class ItemManager extends Component {
     private enemyManager: EnemyManager;
     private healthPerPotion: number;
     private periodicChestSettings: PeriodicChestSettings;
+    private caveDwellingSettings: CaveDwellingSettings;
     private translationData: TranslationData;
     private activePortals: DemonPortal[] = [];
 
@@ -55,6 +56,7 @@ export class ItemManager extends Component {
         this.enemyManager = enemyManager;
         this.healthPerPotion = settings.healthPerPotion;
         this.periodicChestSettings = settings.periodicChest ?? new PeriodicChestSettings();
+        this.caveDwellingSettings = settings.caveDwelling ?? new CaveDwellingSettings();
         this.translationData = translationData;
 
         enemyManager.EnemyAddedEvent.on(this.addEnemyListeners, this);
@@ -86,6 +88,10 @@ export class ItemManager extends Component {
         return this.periodicChestSettings;
     }
 
+    public get CaveDwellingSettings(): CaveDwellingSettings {
+        return this.caveDwellingSettings;
+    }
+
     public gameTick(deltaTime: number): void {
         for (let i = this.activePortals.length - 1; i >= 0; i--) {
             const portal = this.activePortals[i];
@@ -101,10 +107,12 @@ export class ItemManager extends Component {
     }
 
     public pickupItem(item: Item): void {
+        if (!item || item.IsClaimed) return;
+
         const worldPos = item.node.worldPosition.clone();
         this.pickupEffectManager.showEffect(worldPos);
 
-        if (item.ItemType === ItemType.Chest) {
+        if (item.ItemType === ItemType.Chest || item.ItemType === ItemType.CaveDwelling) {
             this.openChest(item, worldPos);
         } else {
             if (!this.itemTypeToAction.has(item.ItemType)) throw new Error("Does not have behaviour set for " + item.ItemType);
@@ -112,6 +120,13 @@ export class ItemManager extends Component {
         }
 
         this.pickupEvent.trigger(item.ItemType);
+
+        // Cave dwellings stay on the map after granting a chest-like reward.
+        if (item.ItemType === ItemType.CaveDwelling) {
+            item.claimWithoutRemoving();
+            return;
+        }
+
         item.pickup();
     }
 

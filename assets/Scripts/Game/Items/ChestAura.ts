@@ -1,4 +1,5 @@
 import { Color, Component, Node, ParticleSystem2D, Sprite, UITransform, Vec2, _decorator } from "cc";
+import { CaveDwellingVisual } from "./CaveDwellingVisual";
 import { ChestAuraStyle, ChestReward, getChestRewardPresentation } from "./ChestReward";
 
 const { ccclass } = _decorator;
@@ -23,29 +24,52 @@ export class ChestAura extends Component {
         return this.reward;
     }
 
-    public ensurePlaying(reward: ChestReward, lifetimeSeconds: number, blinkSeconds: number, onDespawn: () => void): void {
+    public ensurePlaying(
+        reward: ChestReward,
+        lifetimeSeconds: number,
+        blinkSeconds: number,
+        onDespawn: (() => void) | null
+    ): void {
         this.reward = reward;
-        this.lifetimeSeconds = Math.max(1, lifetimeSeconds);
+        // lifetimeSeconds <= 0 means permanent (no blink / despawn), e.g. cave dwellings.
+        this.lifetimeSeconds = lifetimeSeconds <= 0 ? 0 : Math.max(1, lifetimeSeconds);
         this.blinkSeconds = Math.max(0.5, blinkSeconds);
-        this.despawnHandler = onDespawn;
+        this.despawnHandler = lifetimeSeconds <= 0 ? null : onDespawn;
         this.age = 0;
         this.blinkElapsed = 0;
         this.isBlinking = false;
 
         const presentation = getChestRewardPresentation(reward);
         this.auraTint = presentation.aura.spriteTint.clone();
-        this.sprite = this.node.getComponentInChildren(Sprite);
-        if (this.sprite && !this.baseSpriteColor) {
-            this.baseSpriteColor = this.sprite.color.clone();
-        }
-        if (this.sprite) {
-            this.sprite.color = this.auraTint;
-        }
 
-        this.applyIdleStyle(presentation.aura);
+        // Misty-mountain dwellings own their sprite tint; only tint classic chest sprites.
+        const isMountainDwelling = !!this.getComponent(CaveDwellingVisual);
+        if (!isMountainDwelling) {
+            this.sprite = this.node.getComponentInChildren(Sprite);
+            if (this.sprite && !this.baseSpriteColor) {
+                this.baseSpriteColor = this.sprite.color.clone();
+            }
+            if (this.sprite) {
+                this.sprite.color = this.auraTint;
+            }
+            this.applyIdleStyle(presentation.aura);
+            if (this.idleParticles) {
+                this.idleParticles.node.active = true;
+                this.idleParticles.resetSystem();
+            }
+        } else if (this.idleParticles) {
+            this.idleParticles.node.active = false;
+            this.idleParticles.stopSystem();
+        }
+    }
+
+    /** Dim aura after a permanent point of interest has been claimed. */
+    public softenClaimed(): void {
+        if (this.sprite) {
+            this.sprite.color = new Color(this.auraTint.r, this.auraTint.g, this.auraTint.b, 140);
+        }
         if (this.idleParticles) {
-            this.idleParticles.node.active = true;
-            this.idleParticles.resetSystem();
+            this.idleParticles.emissionRate = Math.max(2, this.idleParticles.emissionRate * 0.35);
         }
     }
 

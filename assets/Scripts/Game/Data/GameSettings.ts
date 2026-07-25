@@ -154,6 +154,21 @@ export class EnemySettings {
 export class ItemSettings {
     public healthPerPotion = 0;
     public periodicChest = new PeriodicChestSettings();
+    public caveDwelling = new CaveDwellingSettings();
+}
+
+/** Map cave dwellings: same rewards as chests, never despawn on their own. */
+export class CaveDwellingSettings {
+    /** Seconds before the first cave dwelling appears. */
+    public firstSpawnDelay = 5;
+    /** Seconds between each subsequent cave dwelling spawn. */
+    public cooldown = 30;
+    /** Extra distance past the camera edge (min). */
+    public marginOutsideView = 60;
+    /** Extra distance past the camera edge (max). */
+    public extraDistance = 140;
+    /** Max cave dwellings kept on the map at once (claimed + unclaimed). */
+    public maxActive = 10;
 }
 
 export class PeriodicChestSettings {
